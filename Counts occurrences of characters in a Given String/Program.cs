@@ -1,4 +1,5 @@
-﻿class Program
+﻿
+class Program
 {
     static void Main(string[] args)
     {
@@ -19,20 +20,20 @@
             }
         }
 
-        Console.WriteLine("" +
-            "\n------------------------------------");
+        Console.WriteLine("\n------------------------------------");
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine("Статистика символов");
 
-        var sortedList = count.ToList();
+        List<KeyValuePair<char, int>> sortedList = count.ToList();
         sortedList.Sort((pair1, pair2) => pair1.Value.CompareTo(pair2.Value));
 
-        
         Console.WriteLine("Символы по возрастанию количества:");
-        foreach (var pair in sortedList)
+
+        foreach (KeyValuePair<char, int> pair in sortedList)
         {
             Console.WriteLine($"'{pair.Key}': {pair.Value} раз");
         }
+
         Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine("------------------------------------");
     }
 }
